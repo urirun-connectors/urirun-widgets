@@ -5,6 +5,8 @@ __pycache__/
 .ruff_cache/
 .mypy_cache/
 .benchmarks/
+.code2llm_cache
+urirun_widgets.egg-info
 .venv/
 venv/
 build/
