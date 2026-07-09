@@ -316,40 +316,48 @@ def _render_stream_frame(candidate: dict) -> str:
             '</div>')
 
 
+def _stream_document_link(status: str, document: dict) -> str:
+    """Download link for an accepted stream document, empty otherwise."""
+    if not (status == "accepted" and document.get("path")):
+        return ""
+    return (f'<div><a href="{esc(document.get("previewUrl") or "")}" download>'
+            f'{esc(_basename(document.get("path")))}</a></div>')
+
+
+def _render_scanner_stream_card(stream: dict, title: str) -> str:
+    """One stream card. Mirrors renderScannerStream(stream, title) in assets/widgets/scanner-stream.js."""
+    best = stream.get("best") or {}
+    quality = best.get("quality") or {}
+    status = stream.get("status") or "running"
+    best_score = f'{float(quality.get("score") or 0):.1f}'
+    frames = stream.get("candidates") or []
+    dl = _stream_document_link(status, stream.get("document") or {})
+    frames_html = (f'<div class="stream-frames">{"".join(_render_stream_frame(c) for c in frames)}</div>'
+                   if frames else "")
+    err = f' · {esc(stream.get("error"))}' if stream.get("error") else ""
+    return (
+        '<div class="stream-card">'
+        '<div class="stream-head">'
+        f'<strong>{esc(title)}</strong>'
+        f'<span class="pill {_stream_status_class(status)}">{esc(status)}</span>'
+        '</div>'
+        '<div class="stream-meta">'
+        f'<span class="subtle">{esc(stream.get("seriesId") or "")}</span>'
+        f'<span class="subtle">{esc(stream.get("updatedAt") or "")}</span>'
+        '</div>'
+        f'<div><strong>{esc(_stream_doc_label(best))}</strong></div>'
+        f'<div class="subtle">{esc(stream.get("count") or 0)} frame(s) · best score {esc(best_score)}{err}</div>'
+        f'{dl}{frames_html}'
+        f'<details><summary>URI / JSON</summary><pre>{_json_pre(stream)}</pre></details>'
+        '</div>')
+
+
 def render_scanner_stream(view: dict) -> str:
+    """All stream cards. Mirrors renderScannerStreamView(view) in assets/widgets/scanner-stream.js."""
     streams = (view.get("data") or {}).get("streams")
     streams = streams if isinstance(streams, list) else []
     title = view.get("title") or "phone scanner stream"
-    out = []
-    for stream in streams:
-        best = stream.get("best") or {}
-        quality = best.get("quality") or {}
-        document = stream.get("document") or {}
-        status = stream.get("status") or "running"
-        accepted = status == "accepted" and document.get("path")
-        best_score = f'{float(quality.get("score") or 0):.1f}'
-        frames = stream.get("candidates") or []
-        dl = (f'<div><a href="{esc(document.get("previewUrl") or "")}" download>'
-              f'{esc(_basename(document.get("path")))}</a></div>') if accepted else ""
-        frames_html = (f'<div class="stream-frames">{"".join(_render_stream_frame(c) for c in frames)}</div>'
-                       if frames else "")
-        err = f' · {esc(stream.get("error"))}' if stream.get("error") else ""
-        out.append(
-            '<div class="stream-card">'
-            '<div class="stream-head">'
-            f'<strong>{esc(title)}</strong>'
-            f'<span class="pill {_stream_status_class(status)}">{esc(status)}</span>'
-            '</div>'
-            '<div class="stream-meta">'
-            f'<span class="subtle">{esc(stream.get("seriesId") or "")}</span>'
-            f'<span class="subtle">{esc(stream.get("updatedAt") or "")}</span>'
-            '</div>'
-            f'<div><strong>{esc(_stream_doc_label(best))}</strong></div>'
-            f'<div class="subtle">{esc(stream.get("count") or 0)} frame(s) · best score {esc(best_score)}{err}</div>'
-            f'{dl}{frames_html}'
-            f'<details><summary>URI / JSON</summary><pre>{_json_pre(stream)}</pre></details>'
-            '</div>')
-    return "".join(out)
+    return "".join(_render_scanner_stream_card(stream, title) for stream in streams)
 
 
 def _render_scanner_artifact_frame(item: dict) -> str:
@@ -367,14 +375,25 @@ def _render_scanner_artifact_frame(item: dict) -> str:
             f'{open_link}</div>')
 
 
+def _scanner_camera_panel(camera: dict) -> str:
+    """Browser-camera item. Mirrors _renderCameraPanel(camera) in assets/widgets/scanner-status.js."""
+    track = camera.get("track") or {}
+    ready = "ready" if camera.get("ready") else ("error" if camera.get("ok") is False else "not ready")
+    cam_err = f'<div class="subtle">{esc(camera.get("error"))}</div>' if camera.get("error") else ""
+    return (
+        '<div class="item"><strong>browser camera</strong>'
+        f'<div><span class="pill {"up" if camera.get("ready") else "down"}">{esc(ready)}</span></div>'
+        f'<div class="subtle">{esc(camera.get("width") or 0)}x{esc(camera.get("height") or 0)} · {esc(track.get("readyState") or "")}</div>'
+        f'<div class="mono">{esc(track.get("label") or camera.get("uri") or "")}</div>'
+        f'{cam_err}</div>')
+
+
 def render_scanner_status(view: dict) -> str:
+    """Mirrors renderScannerStatusServiceView(view) in assets/widgets/scanner-status.js."""
     data = view.get("data") or {}
     service = data.get("service") or {}
     camera = data.get("cameraStatus") or {}
     recent = data.get("recentArtifacts") if isinstance(data.get("recentArtifacts"), list) else []
-    ready = "ready" if camera.get("ready") else ("error" if camera.get("ok") is False else "not ready")
-    track = camera.get("track") or {}
-    cam_err = f'<div class="subtle">{esc(camera.get("error"))}</div>' if camera.get("error") else ""
     frames = (f'<div class="stream-frames">{"".join(_render_scanner_artifact_frame(a) for a in recent)}</div>'
               if recent else '<div class="subtle">No scanner artifacts yet</div>')
     body = (
@@ -382,11 +401,7 @@ def render_scanner_status(view: dict) -> str:
         '<div class="item"><strong>service</strong>'
         f'<div><span class="pill {"up" if service.get("reachable") else "down"}">{esc(service.get("status") or "unknown")}</span></div>'
         f'<div class="mono">{esc(service.get("url") or "")}</div></div>'
-        '<div class="item"><strong>browser camera</strong>'
-        f'<div><span class="pill {"up" if camera.get("ready") else "down"}">{esc(ready)}</span></div>'
-        f'<div class="subtle">{esc(camera.get("width") or 0)}x{esc(camera.get("height") or 0)} · {esc(track.get("readyState") or "")}</div>'
-        f'<div class="mono">{esc(track.get("label") or camera.get("uri") or "")}</div>'
-        f'{cam_err}</div></div>'
+        f'{_scanner_camera_panel(camera)}</div>'
         f'{frames}')
     return _shell(view, body)
 
