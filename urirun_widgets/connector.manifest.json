@@ -48,7 +48,7 @@
   "docsUrl": "https://github.com/urirun-connectors/urirun-widgets",
   "install": {
     "mode": "urirun-extra",
-    "pipSpec": "urirun-widgets @ git+https://github.com/urirun-connectors/urirun-widgets.git@v0.1.1"
+    "pipSpec": "urirun-widgets @ git+https://github.com/urirun-connectors/urirun-widgets.git@v0.1.2"
   },
   "adapterKinds": ["local-function"]
 }
