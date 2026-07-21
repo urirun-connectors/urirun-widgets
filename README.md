@@ -115,7 +115,7 @@ pytest -q
 ## Powiązane
 
 - Rdzeń: [if-uri/urirun](https://github.com/if-uri/urirun)
-- Modele danych: [if-uri/urirun-artifacts](https://github.com/if-uri/urirun-artifacts)
+- Modele danych: [urirun-connectors/urirun-artifacts](https://github.com/urirun-connectors/urirun-artifacts)
 - Hub connectorów: [connect.ifuri.com](https://connect.ifuri.com)
 
 ---

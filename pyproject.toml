@@ -27,7 +27,7 @@ test = ["pytest>=8"]
 
 [project.urls]
 Homepage = "https://connect.ifuri.com/connectors/widget"
-Repository = "https://github.com/if-uri/urirun-widgets"
+Repository = "https://github.com/urirun-connectors/urirun-widgets"
 
 [project.scripts]
 urirun-widget = "urirun_widgets.core:main"
