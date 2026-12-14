@@ -1,0 +1,86 @@
+{
+  "authority": "catalog_only_no_execution_grant",
+  "entries": [
+    {
+      "content_sha256": "sha256:cb327368faddb65ddcd5c9d90f7d0ae805fb4d2aecdea621fafbaced9c53f37f",
+      "effects": [
+        "read"
+      ],
+      "id": "widget://host/bundle/query/css",
+      "scheme": "widget",
+      "source_id": "CONNECTOR_MANIFEST",
+      "source_kind": "connector",
+      "source_path": "urirun_widgets/connector.manifest.json",
+      "uri": "widget://host/bundle/query/css"
+    },
+    {
+      "content_sha256": "sha256:cb327368faddb65ddcd5c9d90f7d0ae805fb4d2aecdea621fafbaced9c53f37f",
+      "effects": [
+        "read"
+      ],
+      "id": "widget://host/bundle/query/js",
+      "scheme": "widget",
+      "source_id": "CONNECTOR_MANIFEST",
+      "source_kind": "connector",
+      "source_path": "urirun_widgets/connector.manifest.json",
+      "uri": "widget://host/bundle/query/js"
+    },
+    {
+      "content_sha256": "sha256:cb327368faddb65ddcd5c9d90f7d0ae805fb4d2aecdea621fafbaced9c53f37f",
+      "effects": [
+        "read"
+      ],
+      "id": "widget://host/registry/query/list",
+      "scheme": "widget",
+      "source_id": "CONNECTOR_MANIFEST",
+      "source_kind": "connector",
+      "source_path": "urirun_widgets/connector.manifest.json",
+      "uri": "widget://host/registry/query/list"
+    },
+    {
+      "content_sha256": "sha256:cb327368faddb65ddcd5c9d90f7d0ae805fb4d2aecdea621fafbaced9c53f37f",
+      "effects": [
+        "read"
+      ],
+      "id": "widget://host/widget/query/get",
+      "scheme": "widget",
+      "source_id": "CONNECTOR_MANIFEST",
+      "source_kind": "connector",
+      "source_path": "urirun_widgets/connector.manifest.json",
+      "uri": "widget://host/widget/query/get"
+    },
+    {
+      "content_sha256": "sha256:cb327368faddb65ddcd5c9d90f7d0ae805fb4d2aecdea621fafbaced9c53f37f",
+      "effects": [
+        "read"
+      ],
+      "id": "widget://host/widget/query/render",
+      "scheme": "widget",
+      "source_id": "CONNECTOR_MANIFEST",
+      "source_kind": "connector",
+      "source_path": "urirun_widgets/connector.manifest.json",
+      "uri": "widget://host/widget/query/render"
+    },
+    {
+      "content_sha256": "sha256:cb327368faddb65ddcd5c9d90f7d0ae805fb4d2aecdea621fafbaced9c53f37f",
+      "effects": [
+        "read"
+      ],
+      "id": "widget://host/widget/query/svg",
+      "scheme": "widget",
+      "source_id": "CONNECTOR_MANIFEST",
+      "source_kind": "connector",
+      "source_path": "urirun_widgets/connector.manifest.json",
+      "uri": "widget://host/widget/query/svg"
+    }
+  ],
+  "entry_count": 6,
+  "generated_by": "wellmanifest-registry/0.1.0",
+  "grants_execution_authority": false,
+  "projection_id": "CONNECTOR_ROUTES_V1",
+  "schema": "wellmanifest.registry/projection/v1",
+  "source_dsl": "urirun_widgets/connector.registry.policy",
+  "spec_sha256": "sha256:29c7b6e8f12f2ee944fa86ed373ba5d3cf2ffdada788664018bf252dfe2a105b",
+  "target_schema": "wellmanifest.registry/connectors/v1",
+  "ttl": null
+}
