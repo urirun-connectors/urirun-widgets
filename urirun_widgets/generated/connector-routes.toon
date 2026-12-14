@@ -1,0 +1,8 @@
+# wellmanifest.registry/toon@1 projection=CONNECTOR_ROUTES_V1 schema=wellmanifest.registry/connectors/v1
+entries[6]{id,uri,source_kind,effects}:
+  widget://host/bundle/query/css,widget://host/bundle/query/css,connector,read
+  widget://host/bundle/query/js,widget://host/bundle/query/js,connector,read
+  widget://host/registry/query/list,widget://host/registry/query/list,connector,read
+  widget://host/widget/query/get,widget://host/widget/query/get,connector,read
+  widget://host/widget/query/render,widget://host/widget/query/render,connector,read
+  widget://host/widget/query/svg,widget://host/widget/query/svg,connector,read
